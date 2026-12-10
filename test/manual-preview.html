@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tscircuit preview smoke test</title>
+  <link rel="stylesheet" href="../dist/webview.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    window.addEventListener("error", (event) => {
+      document.body.dataset.error = event.message;
+    });
+    window.addEventListener("unhandledrejection", (event) => {
+      document.body.dataset.error = String(event.reason);
+    });
+    document.body.dataset.view = new URLSearchParams(location.search).get("view") || "schematic";
+    window.acquireVsCodeApi = () => ({
+      postMessage(message) {
+        if (message.type !== "ready") return;
+        fetch("../sample/dist/index/circuit.json")
+          .then((response) => {
+            if (!response.ok) throw new Error(`Circuit JSON: ${response.status}`);
+            return response.json();
+          })
+          .then((circuitJson) => window.postMessage({ type: "render", generation: 1, circuitJson }, "*"))
+          .catch((error) => window.postMessage({ type: "error", generation: 1, message: error.message }, "*"));
+      },
+    });
+  </script>
+  <script src="../dist/webview.js"></script>
+</body>
+</html>

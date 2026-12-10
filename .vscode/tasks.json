@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "node",
+      "args": ["scripts/build.mjs"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$esbuild-watch"
+    },
+    {
+      "label": "watch",
+      "type": "shell",
+      "command": "node",
+      "args": ["scripts/build.mjs", "--watch"],
+      "group": "build",
+      "isBackground": true,
+      "problemMatcher": "$esbuild-watch"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "name": "tscircuit-vscode",
+  "displayName": "tscircuit Preview",
+  "description": "Read-only Schematic, PCB, and 3D previews for a saved tscircuit project, using a Bun runtime packaged in the extension.",
+  "version": "0.0.1",
+  "publisher": "digitalaqua",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Preview builds run the workspace's tscircuit project with the extension host user's privileges."
+    }
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:typescriptreact",
+    "onCommand:tscircuit.openSchematic",
+    "onCommand:tscircuit.openPcb",
+    "onCommand:tscircuit.open3d",
+    "onCommand:tscircuit.openSource",
+    "onWebviewPanel:tscircuit.schematic",
+    "onWebviewPanel:tscircuit.pcb",
+    "onWebviewPanel:tscircuit.3d"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tscircuit.openSchematic",
+        "title": "Open Schematic",
+        "category": "tscircuit",
+        "icon": "$(tscircuit-schematic)"
+      },
+      {
+        "command": "tscircuit.openPcb",
+        "title": "Open PCB",
+        "category": "tscircuit",
+        "icon": "$(tscircuit-pcb)"
+      },
+      {
+        "command": "tscircuit.open3d",
+        "title": "Open 3D",
+        "category": "tscircuit",
+        "icon": "$(tscircuit-3d)"
+      },
+      {
+        "command": "tscircuit.openBom",
+        "title": "BOM",
+        "category": "tscircuit",
+        "enablement": "false"
+      },
+      {
+        "command": "tscircuit.openSource",
+        "title": "Open Entry Source",
+        "category": "tscircuit",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "icons": {
+      "tscircuit-schematic": {
+        "description": "Schematic preview",
+        "default": {
+          "fontPath": "media/tscircuit-icons.ttf",
+          "fontCharacter": "\\E001"
+        }
+      },
+      "tscircuit-pcb": {
+        "description": "PCB preview",
+        "default": {
+          "fontPath": "media/tscircuit-icons.ttf",
+          "fontCharacter": "\\E002"
+        }
+      },
+      "tscircuit-3d": {
+        "description": "3D preview",
+        "default": {
+          "fontPath": "media/tscircuit-icons.ttf",
+          "fontCharacter": "\\E003"
+        }
+      },
+      "tscircuit-more": {
+        "description": "tscircuit views",
+        "default": {
+          "fontPath": "media/tscircuit-icons.ttf",
+          "fontCharacter": "\\E004"
+        }
+      }
+    },
+    "submenus": [
+      {
+        "id": "tscircuit.views",
+        "label": "tscircuit",
+        "icon": "$(tscircuit-more)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "submenu": "tscircuit.views",
+          "when": "(resourceExtname == '.tsx' && tscircuit.inProject) || activeWebviewPanelId == 'tscircuit.schematic' || activeWebviewPanelId == 'tscircuit.pcb' || activeWebviewPanelId == 'tscircuit.3d'",
+          "group": "navigation@1000"
+        }
+      ],
+      "tscircuit.views": [
+        {
+          "command": "tscircuit.openSchematic",
+          "group": "1_view@1"
+        },
+        {
+          "command": "tscircuit.openPcb",
+          "group": "1_view@2"
+        },
+        {
+          "command": "tscircuit.open3d",
+          "group": "1_view@3"
+        },
+        {
+          "command": "tscircuit.openBom",
+          "group": "2_more@1"
+        },
+        {
+          "command": "tscircuit.openSource",
+          "when": "activeWebviewPanelId == 'tscircuit.schematic' || activeWebviewPanelId == 'tscircuit.pcb' || activeWebviewPanelId == 'tscircuit.3d'",
+          "group": "3_source@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tscircuit.openBom",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "node scripts/test.mjs",
+    "test:host": "node test/run-real-host.mjs",
+    "package": "node scripts/package.mjs",
+    "vscode:prepublish": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@tscircuit/3d-viewer": "0.0.655",
+    "@tscircuit/pcb-viewer": "1.11.456",
+    "@tscircuit/schematic-viewer": "2.0.113",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.1.17",
+    "@types/react-dom": "19.1.11",
+    "@types/vscode": "1.96.0",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "bun": "1.4.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

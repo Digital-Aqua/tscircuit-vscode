@@ -21,16 +21,9 @@
       "description": "Preview builds run the workspace's tscircuit project with the extension host user's privileges."
     }
   },
-  "main": "./dist/extension.js",
+  "main": "./out/extension/index.js",
   "activationEvents": [
-    "onLanguage:typescriptreact",
-    "onCommand:tscircuit.openSchematic",
-    "onCommand:tscircuit.openPcb",
-    "onCommand:tscircuit.open3d",
-    "onCommand:tscircuit.openSource",
-    "onWebviewPanel:tscircuit.schematic",
-    "onWebviewPanel:tscircuit.pcb",
-    "onWebviewPanel:tscircuit.3d"
+    "onLanguage:typescriptreact"
   ],
   "contributes": {
     "commands": [
@@ -53,12 +46,6 @@
         "icon": "$(tscircuit-3d)"
       },
       {
-        "command": "tscircuit.openBom",
-        "title": "BOM",
-        "category": "tscircuit",
-        "enablement": "false"
-      },
-      {
         "command": "tscircuit.openSource",
         "title": "Open Entry Source",
         "category": "tscircuit",
@@ -69,28 +56,28 @@
       "tscircuit-schematic": {
         "description": "Schematic preview",
         "default": {
-          "fontPath": "media/tscircuit-icons.ttf",
+          "fontPath": "resources/icons/tscircuit-icons.ttf",
           "fontCharacter": "\\E001"
         }
       },
       "tscircuit-pcb": {
         "description": "PCB preview",
         "default": {
-          "fontPath": "media/tscircuit-icons.ttf",
+          "fontPath": "resources/icons/tscircuit-icons.ttf",
           "fontCharacter": "\\E002"
         }
       },
       "tscircuit-3d": {
         "description": "3D preview",
         "default": {
-          "fontPath": "media/tscircuit-icons.ttf",
+          "fontPath": "resources/icons/tscircuit-icons.ttf",
           "fontCharacter": "\\E003"
         }
       },
       "tscircuit-more": {
         "description": "tscircuit views",
         "default": {
-          "fontPath": "media/tscircuit-icons.ttf",
+          "fontPath": "resources/icons/tscircuit-icons.ttf",
           "fontCharacter": "\\E004"
         }
       }
@@ -124,31 +111,22 @@
           "group": "1_view@3"
         },
         {
-          "command": "tscircuit.openBom",
-          "group": "2_more@1"
-        },
-        {
           "command": "tscircuit.openSource",
           "when": "activeWebviewPanelId == 'tscircuit.schematic' || activeWebviewPanelId == 'tscircuit.pcb' || activeWebviewPanelId == 'tscircuit.3d'",
-          "group": "3_source@1"
-        }
-      ],
-      "commandPalette": [
-        {
-          "command": "tscircuit.openBom",
-          "when": "false"
+          "group": "2_source@1"
         }
       ]
     }
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "watch": "node scripts/build.mjs --watch",
-    "typecheck": "node scripts/typecheck.mjs",
-    "test": "node scripts/test.mjs",
+    "build": "node build/bundle.mjs",
+    "watch": "node build/bundle.mjs --watch",
+    "stage-bun": "node build/stage-bun.mjs",
+    "package": "node build/package-vsix.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/unit/**/*.test.mjs\"",
     "test:host": "node test/run-real-host.mjs",
-    "package": "node scripts/package.mjs",
-    "vscode:prepublish": "node scripts/build.mjs"
+    "vscode:prepublish": "node build/bundle.mjs"
   },
   "dependencies": {
     "@tscircuit/3d-viewer": "0.0.655",

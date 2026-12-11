@@ -1,18 +1,11 @@
-.vscode/**
-.vscode-test/**
-.vscode-test.mjs
-src/**
-scripts/**
-test/**
-sample/**
-tsconfig.json
-.gitignore
-**/*.ts
-**/*.tsx
-**/*.map
-**/*.tsbuildinfo
-node_modules/**
-!bin/bun
-!bin/bun.exe
-!bin/runtime.json
-!bin/BUN-LICENSE.txt
+# Ship only what runs: the manifest, the bundles in out/ (not their source
+# maps), and resources/.
+**
+!package.json
+!LICENSE
+!README.md
+!out/extension/index.js
+!out/webview/index.js
+!out/webview/index.css
+!out/webview/assets/**
+!resources/**

@@ -5,7 +5,7 @@
       "label": "build",
       "type": "shell",
       "command": "node",
-      "args": ["scripts/build.mjs"],
+      "args": ["build/bundle.mjs"],
       "group": {
         "kind": "build",
         "isDefault": true
@@ -16,7 +16,7 @@
       "label": "watch",
       "type": "shell",
       "command": "node",
-      "args": ["scripts/build.mjs", "--watch"],
+      "args": ["build/bundle.mjs", "--watch"],
       "group": "build",
       "isBackground": true,
       "problemMatcher": "$esbuild-watch"

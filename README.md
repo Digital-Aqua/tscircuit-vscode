@@ -4,6 +4,8 @@ Desktop VS Code and Cursor extension that previews a saved tscircuit board in th
 
 The prototype has been tested on Linux x64; other extension hosts and tscircuit versions have not yet been verified.
 
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
 ## Develop and package
 
 Use Node.js 24 or newer and npm to build the extension:
